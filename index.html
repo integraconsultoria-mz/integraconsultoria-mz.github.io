@@ -77,6 +77,38 @@ body{font-family:'Montserrat',Arial,sans-serif;background:#F6F8FB;color:#12315E}
 .faixa{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;padding:22px 5vw;background:#fff;border-top:1px solid #E1E8F2;border-bottom:1px solid #E1E8F2;font-weight:700;color:#34507C;font-size:.95rem}
 .fab{background:#15805A;color:#fff}
 </style>
+<style id="movimento2">
+header.hero{position:relative;overflow:hidden;isolation:isolate}
+header.hero::before,header.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.55}
+header.hero::before{width:340px;height:340px;background:#3DD598;top:-90px;right:-60px;animation:flutua 9s ease-in-out infinite}
+header.hero::after{width:300px;height:300px;background:#7FA7E0;bottom:-110px;left:-80px;animation:flutua 11s ease-in-out infinite reverse}
+@keyframes flutua{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.15)}}
+.troca{display:inline-block;min-width:1ch;color:#15805A;border-right:3px solid #15805A;padding-right:4px;animation:cursor .8s steps(1) infinite}
+@keyframes cursor{50%{border-color:transparent}}
+.hero-c .mc{animation:flutua2 6s ease-in-out infinite}
+.hero-c .mc:nth-child(2){animation-delay:-1.5s}.hero-c .mc:nth-child(3){animation-delay:-3s}.hero-c .mc:nth-child(4){animation-delay:-4.5s}
+@keyframes flutua2{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hero-c .mc:hover{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){header.hero::before,header.hero::after,.troca,.hero-c .mc{animation:none!important}}
+</style>
+<style id="movimento">
+@keyframes sobe{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.hero-t>*{animation:sobe .7s ease both}
+.hero-t>*:nth-child(2){animation-delay:.12s}.hero-t>*:nth-child(3){animation-delay:.24s}.hero-t>*:nth-child(4){animation-delay:.36s}.hero-t>*:nth-child(5){animation-delay:.48s}
+.hero-c{animation:sobe .8s .3s ease both}
+.faixa span{animation:sobe .6s ease both}.faixa span:nth-child(2){animation-delay:.1s}.faixa span:nth-child(3){animation-delay:.2s}.faixa span:nth-child(4){animation-delay:.3s}
+.js .rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .rev.vis{opacity:1;transform:none}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 10px 24px rgba(15,61,110,.16)}
+.btn{transition:transform .2s ease,filter .2s ease}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.fab{animation:none}
+details{transition:background .2s}details[open]{background:#f3f8ff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rev{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <div class="topo2">
@@ -164,7 +196,33 @@ body{font-family:'Montserrat',Arial,sans-serif;background:#F6F8FB;color:#12315E}
 </section>
 </main>
 
-<footer>&copy; 2026 Integra Consultoria e Soluções. Todos os direitos reservados. · <a href="https://www.facebook.com/profile.php?id=61596082062223" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/integraconsultoriaesolucoes/" target="_blank" rel="noopener">Instagram</a></footer>
+<footer>&copy; 2026 Integra Consultoria e Soluções. Todos os direitos reservados. · <a href="https://www.facebook.com/profile.php?id=61596082062223" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/integraconsultoriaesolucoes/" target="_blank" rel="noopener">Instagram</a> · <a href="politica-privacidade.html">Privacidade</a></footer>
 <a class="fab" href="https://wa.me/258835785314" aria-label="Falar no WhatsApp">WhatsApp</a>
+<script>
+(function(){
+try{
+document.documentElement.classList.add('js');
+var els=document.querySelectorAll('main section, .card, details');
+els.forEach(function(e,i){e.classList.add('rev');e.style.transitionDelay=(i%3)*0.08+'s'});
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vis')});return}
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});
+}catch(e){document.documentElement.classList.remove('js')}
+})();
+</script>
+<script>
+(function(){try{
+var sel=document.querySelector('.selo');
+if(sel&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+var pal=['licenciamento','NUIT','contabilidade','planos de negócio','criação de sites'];
+sel.innerHTML='Legalize o seu negócio: <span class="troca"></span>';
+var t=sel.querySelector('.troca'),i=0,c=0,ap=false;
+(function tick(){var w=pal[i];
+if(!ap){c++;t.textContent=w.slice(0,c);if(c===w.length){ap=true;return setTimeout(tick,1500)}}
+else{c--;t.textContent=w.slice(0,c);if(c===0){ap=false;i=(i+1)%pal.length}}
+setTimeout(tick,ap?35:70)})();
+}
+}catch(e){}})();
+</script>
 </body>
 </html>
